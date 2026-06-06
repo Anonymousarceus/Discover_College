@@ -1,4 +1,4 @@
-# Bloom AI — College Discovery & Comparison Platform
+# CampusIQ — College Discovery & Comparison Platform
 
 > A Next.js web app for Indian students to discover, explore, and compare universities side-by-side.
 
