@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${barlow.variable} ${instrument.variable}`}>
-      <body className="font-sans bg-black text-white antialiased selection:bg-blue-600 selection:text-white">
+      <body className="pt-16 font-sans bg-black text-white antialiased selection:bg-blue-600 selection:text-white">
         <Navbar />
         {children}
       </body>

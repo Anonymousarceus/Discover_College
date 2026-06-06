@@ -12,10 +12,14 @@ export default function Home() {
   const router = useRouter();
 
 useEffect(() => {
-  const user = localStorage.getItem("user");
+  try {
+    const user = localStorage.getItem("user");
 
-  if (!user) {
-    router.push("/sign-in");
+    if (!user) {
+      router.push("/sign-in");
+    }
+  } catch {
+    // localStorage unavailable during SSR/prerender
   }
 }, []);
   return (

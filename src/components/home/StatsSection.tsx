@@ -9,10 +9,12 @@ const stats = [
   { label: "1200+", description: "Verified Reviews", icon: "⭐" },
 ];
 
-const containerVariants = {
+const containerVariants: any = {
   hidden: { opacity: 0 },
+
   visible: {
     opacity: 1,
+
     transition: {
       staggerChildren: 0.1,
       delayChildren: 0.2,
@@ -20,12 +22,19 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+const itemVariants: any = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+
+    transition: {
+      duration: 0.6,
+    },
   },
 };
 

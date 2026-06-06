@@ -1,3 +1,5 @@
+"use client";
+
 import CollegeCard from "@/components/shared/CollegeCard";
 import { colleges } from "@/data/colleges";
 

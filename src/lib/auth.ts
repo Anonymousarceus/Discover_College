@@ -4,6 +4,7 @@ export interface User {
 }
 
 export function saveUser(user: User) {
+  if (typeof window === "undefined") return;
   localStorage.setItem("user", JSON.stringify(user));
 }
 
@@ -16,5 +17,6 @@ export function getUser(): User | null {
 }
 
 export function logoutUser() {
+  if (typeof window === "undefined") return;
   localStorage.removeItem("user");
 }

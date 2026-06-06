@@ -1,7 +1,15 @@
-import { MOCK_COLLEGES } from "./colleges";
+import * as collegesData from "./colleges";
+
+const MOCK_COLLEGES =
+  (collegesData as { MOCK_COLLEGES?: typeof collegesData[keyof typeof collegesData] }).MOCK_COLLEGES ??
+  (collegesData as { COLLEGES?: typeof collegesData[keyof typeof collegesData] }).COLLEGES ??
+  (collegesData as { default?: typeof collegesData[keyof typeof collegesData] }).default ??
+  [];
 
 // 1. Dynamic filter for the main featured section
-export const FEATURED_COLLEGES = MOCK_COLLEGES.filter((college) => college.isFeatured);
+export const FEATURED_COLLEGES = MOCK_COLLEGES.filter(
+  (college) => "isFeatured" in college && Boolean((college as { isFeatured?: boolean }).isFeatured)
+);
 
 // 2. Specific curated lists for horizontal scroll sections on the homepage
 export const TOP_ENGINEERING_COLLEGES = [
